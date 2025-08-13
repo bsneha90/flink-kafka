@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+
+    implementation("org.apache.flink:flink-core:2.1.0")
+    implementation("org.apache.flink:flink-streaming-java:2.1.0")
+    implementation("org.apache.flink:flink-clients:2.1.0")
+    implementation ('org.apache.flink:flink-connector-base:2.1.0')
+    implementation("org.apache.flink:flink-connector-kafka:4.0.0-2.0")
+
+    implementation("com.fasterxml.jackson.core:jackson-core:2.19.2")
+    implementation("dev.mccue:guava-base:33.4.0")
+    implementation("com.google.guava:guava:33.4.8-jre")
+}
+
+test {
+    useJUnitPlatform()
+}
